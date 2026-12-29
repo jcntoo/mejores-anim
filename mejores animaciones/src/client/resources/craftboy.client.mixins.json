@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.craftboy.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["HandsMixin", "KeyboardMixin", "MouseMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

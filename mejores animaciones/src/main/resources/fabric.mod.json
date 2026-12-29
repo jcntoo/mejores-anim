@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "craftboy",
+  "version": "${version}",
+  "name": "CraftBoy Devace",
+  "description": "Una consola portátil con emulador dentro de Minecraft.",
+  "license": "MIT",
+  "icon": "assets/craftboy/textures/item/craftboy_devace.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.craftboy.CraftBoyMod"],
+    "client": ["dev.craftboy.client.CraftBoyClient"]
+  },
+  "mixins": [ { "config": "craftboy.client.mixins.json", "environment": "client" } ],
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*" }
+}

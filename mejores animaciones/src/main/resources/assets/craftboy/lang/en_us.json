@@ -1,0 +1,19 @@
+{
+  "item.craftboy.craftboy_devace": "CraftBoy Devace",
+  "key.category.craftboy.controls": "CraftBoy Devace",
+  "key.craftboy.a": "A",
+  "key.craftboy.b": "B",
+  "key.craftboy.l": "L",
+  "key.craftboy.r": "R",
+  "key.craftboy.start": "Start",
+  "key.craftboy.select": "Select",
+  "key.craftboy.up": "Up",
+  "key.craftboy.down": "Down",
+  "key.craftboy.left": "Left",
+  "key.craftboy.right": "Right",
+  "key.craftboy.save": "Save state",
+  "key.craftboy.load": "Load state",
+  "key.craftboy.exit": "Stop focusing",
+  "item.craftboy.cartridge": "CraftBoy Cartridge",
+  "key.craftboy.power": "Power switch"
+}
