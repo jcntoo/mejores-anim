@@ -8,14 +8,31 @@ jobs:
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '25' }
       - name: Buscar y compilar
+        shell: bash
         run: |
-          f=$(find . -path '*/src/main/resources/fabric.mod.json' | head -n 1)
+          set -o pipefail
+          # Si hay un zip, manda el zip (así no se compila una carpeta antigua)
+          zip=$(ls -1 craftboy*.zip 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "$zip" ]; then
+            echo "Usando $zip"
+            unzip -oq "$zip" -d "$RUNNER_TEMP/proyecto"
+            raiz="$RUNNER_TEMP/proyecto"
+          else
+            raiz="$PWD"
+          fi
+          f=$(find "$raiz" -path '*/src/main/resources/fabric.mod.json' | head -n 1)
           if [ -z "$f" ]; then
-            unzip -o '*.zip' -d proyecto
-            f=$(find . -path '*/src/main/resources/fabric.mod.json' | head -n 1)
+            echo "::error::No encuentro el proyecto: sube craftboy.zip a la raíz del repositorio"
+            exit 1
           fi
           cd "${f%/src/main/resources/fabric.mod.json}"
           echo "Proyecto en: $(pwd)"
-          bash gradlew build
+          if ! bash gradlew build --stacktrace 2>&1 | tee "$RUNNER_TEMP/build.log"; then
+            echo "===== ERRORES ====="
+            grep -E -A4 "error:|What went wrong" "$RUNNER_TEMP/build.log" || true
+            exit 1
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/salida"
+          cp build/libs/*.jar "$GITHUB_WORKSPACE/salida/"
       - uses: actions/upload-artifact@v4
-        with: { name: craftboy-devace, path: '**/build/libs/*.jar' }
+        with: { name: craftboy-devace, path: salida/*.jar }
